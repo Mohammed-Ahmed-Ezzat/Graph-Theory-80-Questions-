@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  ╔══════════════════════════════════════════╗
+  ║        by / Mohammed Ahmed Ezzat         ║
+  ╚══════════════════════════════════════════╝
+-->
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.5" />
+  <title>GT - Final Question Bank</title>
+  <style>
+    :root {
+      --bg: #0a1120;
+      --bg-secondary: #111d2e;
+      --bg-card: #162033;
+      --bg-hover: #1c2d45;
+      --bg-input: #0d1525;
+      --text: #e8f4f8;
+      --text-secondary: #a0c4d8;
+      --text-muted: #6b8da8;
+      --accent: #38bdf8;
+      --accent2: #2dd4bf;
+      --accent3: #818cf8;
+      --accent-light: rgba(56, 189, 248, 0.12);
+      --accent-hover: #0ea5e9;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --gradient-1: linear-gradient(135deg, #38bdf8, #2dd4bf);
+      --gradient-2: linear-gradient(135deg, #0ea5e9, #6366f1);
+      --gradient-3: linear-gradient(135deg, #2dd4bf, #06b6d4);
+      --success: #34d399;
+      --success-light: rgba(52, 211, 153, 0.12);
+      --danger: #f87171;
+      --danger-light: rgba(248, 113, 113, 0.12);
+      --warning: #fbbf24;
+      --warning-light: rgba(251, 191, 36, 0.12);
+      --border: #1e3a50;
+      --border-visible: #2a4a65;
+      --border-light: #162d40;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+      --glass-bg: rgba(22, 32, 51, 0.6);
+      --glass-border: rgba(255, 255, 255, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #ecf5fa;
+      --bg-secondary: #d9eaf5;
+      --bg-card: #ffffff;
+      --bg-hover: #c5e0f0;
+      --bg-input: #f5fafd;
+      --text: #0a2d42;
+      --text-secondary: #0e4a6b;
+      --text-muted: #4a6d82;
+      --accent: #0284c7;
+      --accent2: #0d9488;
+      --accent3: #4f46e5;
+      --accent-light: rgba(2, 132, 199, 0.08);
+      --accent-hover: #0369a1;
+      --accent-glow: rgba(2, 132, 199, 0.2);
+      --gradient-1: linear-gradient(135deg, #0284c7, #0d9488);
+      --gradient-2: linear-gradient(135deg, #0284c7, #4f46e5);
+      --gradient-3: linear-gradient(135deg, #0d9488, #0891b2);
+      --success: #059669;
+      --success-light: rgba(5, 150, 105, 0.08);
+      --danger: #dc2626;
+      --danger-light: rgba(220, 38, 38, 0.08);
+      --warning: #d97706;
+      --warning-light: rgba(217, 119, 6, 0.08);
+      --border: #b8d4e8;
+      --border-visible: #9ac0d8;
+      --border-light: #d4e6f2;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      background-image: radial-gradient(ellipse at 20% 50%, var(--accent-glow) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(45, 212, 191, 0.12) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(56, 189, 248, 0.08) 0%, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+      line-height: 1.7;
+      padding: 16px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.4s ease, color 0.4s ease;
+      position: relative;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bismillah {
+      text-align: center;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-visible);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      z-index: 1;
+      transition: all 0.4s ease;
+      cursor: default;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bismillah:hover {
+      box-shadow: 0 0 30px var(--accent-glow), var(--shadow-md);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 2px solid var(--border-visible);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-border);
+      position: relative;
+      z-index: 1;
+      transition: all 0.4s ease;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .theme-toggle-mini {
+      background: transparent;
+      border: none;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      opacity: 0.7;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle-mini:hover {
+      transform: scale(1.4);
+      opacity: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 2px;
+      border-radius: 2px;
+      animation: lineRainbow 4s linear infinite;
+    }
+
+    @keyframes lineRainbow {
+      0% {
+        background: #38bdf8;
+        box-shadow: 0 0 10px #38bdf8;
+      }
+
+      14% {
+        background: #2dd4bf;
+        box-shadow: 0 0 10px #2dd4bf;
+      }
+
+      28% {
+        background: #34d399;
+        box-shadow: 0 0 10px #34d399;
+      }
+
+      42% {
+        background: #fbbf24;
+        box-shadow: 0 0 10px #fbbf24;
+      }
+
+      57% {
+        background: #f472b6;
+        box-shadow: 0 0 10px #f472b6;
+      }
+
+      71% {
+        background: #818cf8;
+        box-shadow: 0 0 10px #818cf8;
+      }
+
+      100% {
+        background: #38bdf8;
+        box-shadow: 0 0 10px #38bdf8;
+      }
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf, #34d399, #fbbf24, #f472b6, #818cf8, #38bdf8);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: rainbowText 5s linear infinite;
+    }
+
+    @keyframes rainbowText {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 300% 50%;
+      }
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .model-selector-container {
+      margin-bottom: 16px;
+    }
+
+    .model-selector {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-secondary);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-visible);
+    }
+
+    .model-btn {
+      flex: 1;
+      padding: 9px 12px;
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .model-btn:hover {
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+
+    .model-btn.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-visible);
+      font-weight: 700;
+    }
+
+    .model-select-dropdown {
+      display: none;
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-visible);
+      border-radius: var(--radius-md);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a0c4d8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+
+    .model-select-dropdown:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .quiz-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-secondary);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      border: 1px solid var(--border-visible);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .quiz-info span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .auto-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-visible);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .auto-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 20px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--border-visible);
+      transition: var(--transition);
+      border-radius: 20px;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      transition: var(--transition);
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    input:checked+.slider {
+      background: var(--gradient-1);
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(18px);
+    }
+
+    .auto-label {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .progress-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-visible);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .progress-dot:hover {
+      transform: scale(1.3);
+      background: var(--text-muted);
+    }
+
+    .progress-dot.current {
+      background: var(--gradient-1);
+      box-shadow: 0 0 10px var(--accent-glow);
+      transform: scale(1.35);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px var(--accent-glow);
+      }
+
+      50% {
+        box-shadow: 0 0 18px var(--accent-glow);
+      }
+    }
+
+    .progress-dot.answered {
+      background: var(--accent-hover);
+    }
+
+    .progress-dot.checked.correct-answer {
+      background: var(--success);
+      box-shadow: 0 0 6px rgba(52, 211, 153, 0.5);
+    }
+
+    .progress-dot.checked.wrong-answer {
+      background: var(--danger);
+      box-shadow: 0 0 6px rgba(248, 113, 113, 0.5);
+    }
+
+    .question-container {
+      margin-bottom: 16px;
+      padding: 18px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-visible);
+      transition: var(--transition);
+      box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-border);
+    }
+
+    .question-container:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg), 0 0 25px var(--accent-glow);
+    }
+
+    .question-container.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.2);
+    }
+
+    .question-container.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      box-shadow: 0 0 14px rgba(248, 113, 113, 0.2);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .question-number {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pdf-badge {
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .copy-btn {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 4px;
+      padding: 3px 7px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      width: auto;
+      min-width: unset;
+      max-width: 52px;
+      flex-shrink: 0;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px var(--accent-glow);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .question-text {
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 500;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .option {
+      padding: 11px 12px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option:hover {
+      background: var(--bg-card);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .option.selected {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    .option.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+    }
+
+    .option.incorrect {
+      background: var(--danger-light);
+      border-color: var(--danger);
+    }
+
+    .option-number {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      border: 1px solid var(--border-visible);
+      transition: var(--transition);
+    }
+
+    .option.selected .option-number {
+      background: var(--gradient-1);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .option.correct .option-number {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .option.incorrect .option-number {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .option-text {
+      flex: 1;
+      color: var(--text);
+    }
+
+    .check-answer-btn {
+      margin-top: 14px;
+      padding: 11px 18px;
+      background: var(--gradient-1);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: 0.8rem;
+      width: 100%;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .check-answer-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px var(--accent-glow);
+    }
+
+    .check-answer-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .feedback-container {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      display: none;
+      font-weight: 600;
+      font-size: 0.75rem;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feedback-correct {
+      background: var(--success-light);
+      border: 1px solid var(--success);
+      color: var(--success);
+    }
+
+    .feedback-incorrect {
+      background: var(--danger-light);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 7px;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: 0.8rem;
+      flex: 1;
+    }
+
+    #prev-btn {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-visible);
+    }
+
+    #prev-btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      color: var(--text);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    #next-btn {
+      background: var(--gradient-2);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+    }
+
+    #next-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(56, 189, 248, 0.5);
+    }
+
+    #submit-btn {
+      background: var(--gradient-3);
+      color: #fff;
+      width: 100%;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(45, 212, 191, 0.3);
+    }
+
+    #submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(45, 212, 191, 0.5);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .keyboard-hint {
+      text-align: center;
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      padding: 9px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-visible);
+      display: block;
+    }
+
+    .keyboard-hint span {
+      display: inline-block;
+      margin: 0 2px;
+      padding: 2px 6px;
+      background: var(--bg-card);
+      border-radius: 3px;
+      font-weight: 700;
+      color: var(--accent);
+      border: 1px solid var(--border-visible);
+      font-size: 0.6rem;
+    }
+
+    .results {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .results>div {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1px solid var(--border-visible);
+      box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-border);
+    }
+
+    .results h2 {
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 1.2rem;
+    }
+
+    .score {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--accent);
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .stat-item {
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.74rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-visible);
+      transition: var(--transition);
+    }
+
+    .stat-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: var(--text-muted);
+    }
+
+    .stat-correct .stat-value {
+      color: var(--success);
+    }
+
+    .stat-incorrect .stat-value {
+      color: var(--danger);
+    }
+
+    .stat-unanswered .stat-value {
+      color: var(--warning);
+    }
+
+    .stat-percentage .stat-value {
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .incorrect-answers {
+      margin-top: 14px;
+    }
+
+    .incorrect-item {
+      margin-bottom: 7px;
+      padding: 12px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--danger);
+      transition: var(--transition);
+    }
+
+    .incorrect-item:hover {
+      transform: translateX(3px);
+    }
+
+    .question-review {
+      margin-bottom: 5px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: var(--text);
+    }
+
+    .your-answer {
+      color: var(--danger);
+      font-size: 0.7rem;
+    }
+
+    .correct-answer-text {
+      color: var(--success);
+      font-size: 0.7rem;
+    }
+
+    .restart-btn,
+    .retry-wrong-btn {
+      display: block;
+      margin: 8px auto 0;
+      padding: 11px 18px;
+      width: 100%;
+      max-width: 240px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+    }
+
+    .restart-btn {
+      background: var(--gradient-1);
+      color: #fff;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .restart-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px var(--accent-glow);
+    }
+
+    .retry-wrong-btn {
+      background: var(--gradient-3);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(45, 212, 191, 0.3);
+    }
+
+    .retry-wrong-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(45, 212, 191, 0.5);
+    }
+
+    @media(pointer:coarse) {
+      .keyboard-hint {
+        display: none !important;
+      }
+    }
+
+    @media(pointer:fine) {
+      .keyboard-hint {
+        display: block;
+      }
+    }
+
+    @media(min-width:769px) {
+      body {
+        padding: 20px 24px;
+      }
+
+      .container {
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media(max-width:768px) {
+      body {
+        padding: 12px;
+      }
+
+      .container {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 1.3rem;
+      }
+
+      .question-text {
+        font-size: 0.82rem;
+      }
+    }
+
+    @media(max-width:600px) {
+      .model-btn {
+        display: none;
+      }
+
+      .model-select-dropdown {
+        display: block;
+      }
+
+      .options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:480px) {
+      body {
+        padding: 6px;
+      }
+
+      .container {
+        padding: 12px;
+      }
+
+      .quiz-info {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+      }
+
+      .stats-container {
+        grid-template-columns: 1fr;
+      }
+
+      .auto-row {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .bismillah {
+        font-size: 0.75rem;
+        padding: 10px 12px;
+      }
+
+      h1 {
+        font-size: 1.2rem;
+      }
+
+      .question-container {
+        padding: 14px;
+      }
+
+      .option {
+        padding: 10px;
+        font-size: 0.74rem;
+      }
+    }
+
+    @media print {
+      body {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bismillah">إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا
+    صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا</div>
+  <div class="container">
+    <div class="top-bar">
+      <button class="theme-toggle-mini" id="theme-toggle" onclick="toggleTheme()" title="Switch theme"><span
+          id="theme-icon">☀️</span></button>
+    </div>
+    <header>
+      <h1>Graph Theory</h1>
+      <div class="subtitle"> by / Mohammed Ahmed Ezzat </div>
+    </header>
+    <div class="model-selector-container">
+      <div class="model-selector" id="model-buttons">
+        <div class="model-btn active" data-model="modelA">Model A (40 Q)</div>
+        <div class="model-btn" data-model="modelB">Model B (40 Q)</div>
+      </div>
+      <select class="model-select-dropdown" id="model-dropdown">
+        <option value="modelA">Model A — 40 Questions</option>
+        <option value="modelB">Model B — 40 Questions</option>
+      </select>
+    </div>
+    <div class="quiz-info">
+      <div>📋 Total: <span id="total-questions">0</span> questions</div>
+      <div>📍 Current: <span id="current-question">1</span></div>
+    </div>
+    <div class="auto-row">
+      <div class="auto-item">
+        <span>Auto Check</span>
+        <label class="toggle-switch"><input type="checkbox" id="auto-check-toggle" /><span
+            class="slider"></span></label>
+        <span class="auto-label" id="auto-check-status">OFF</span>
+      </div>
+      <div class="auto-item">
+        <span>Auto Next</span>
+        <label class="toggle-switch"><input type="checkbox" id="auto-next-toggle" /><span class="slider"></span></label>
+        <span class="auto-label" id="auto-next-status">OFF</span>
+      </div>
+    </div>
+    <div class="progress-indicator" id="progress-indicator"></div>
+    <div id="quiz-container">
+      <div class="question-container" id="question-container">
+        <div class="question-header">
+          <div class="question-number">Question <span id="q-number">1</span> <span class="pdf-badge">Q#<span
+                id="pdf-id-header">1</span></span></div>
+          <button class="copy-btn" id="copy-question-btn">📋 Copy</button>
+        </div>
+        <div class="question-text" id="question-text"></div>
+        <div id="options-container"></div>
+        <button id="check-answer-btn" class="check-answer-btn">Check Answer</button>
+        <div id="feedback-container" class="feedback-container"></div>
+      </div>
+      <div class="controls">
+        <div class="button-row">
+          <button id="prev-btn" disabled>← Previous</button>
+          <button id="next-btn">Next →</button>
+        </div>
+        <button id="submit-btn">Submit Quiz</button>
+      </div>
+      <div class="keyboard-hint">
+        <span>← →</span> Navigate &nbsp; <span>1-4</span> Select &nbsp; <span>C</span> Check &nbsp; <span>Enter</span>
+        Submit
+      </div>
+    </div>
+    <div id="results" class="results">
+      <div>
+        <h2>🏆 Quiz Results</h2>
+        <div class="score"><span id="score-value">0</span> / <span id="total-score">0</span></div>
+        <div class="stats-container">
+          <div class="stat-item stat-correct"><span class="stat-value" id="stat-correct">0</span><span
+              class="stat-label">Correct</span></div>
+          <div class="stat-item stat-incorrect"><span class="stat-value" id="stat-incorrect">0</span><span
+              class="stat-label">Incorrect</span></div>
+          <div class="stat-item stat-unanswered"><span class="stat-value" id="stat-unanswered">0</span><span
+              class="stat-label">Unanswered</span></div>
+          <div class="stat-item stat-percentage"><span class="stat-value" id="stat-percentage">0%</span><span
+              class="stat-label">Score</span></div>
+        </div>
+        <div id="incorrect-answers" class="incorrect-answers"></div>
+        <button id="retry-wrong-btn" class="retry-wrong-btn" style="display:none;">🔄 Retry Wrong Answers</button>
+        <button id="restart-btn" class="restart-btn">🔄 Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const bk = ["F12", "F1", "F5", "F6", "F7", "F8", "F9", "F10", "F11"];
+      document.addEventListener("contextmenu", e => e.preventDefault());
+      document.addEventListener("keydown", function (e) {
+        if (bk.includes(e.key)) { e.preventDefault(); return false; }
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && "IJCRKE".includes(e.key.toUpperCase())) { e.preventDefault(); return false; }
+        if ((e.ctrlKey || e.metaKey) && "USPH".includes(e.key.toUpperCase())) { e.preventDefault(); return false; }
+      });
+      setInterval(function () {
+        const s = performance.now(); debugger; const e = performance.now();
+        if (e - s > 100) document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-size:2rem;color:#fff;background:#000;">Access Denied</div>';
+      }, 1000);
+    })();
+
+    function toggleTheme() {
+      const h = document.documentElement; const c = h.getAttribute('data-theme'); const n = c === 'light' ? null : 'light';
+      h.setAttribute('data-theme', n || ''); localStorage.setItem('gt_quiz_theme', n || 'dark');
+      document.getElementById('theme-icon').textContent = n === 'light' ? '🌙' : '☀️';
+    }
+    const st = localStorage.getItem('gt_quiz_theme') || 'dark';
+    if (st === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.getElementById('theme-icon').textContent = '🌙'; }
+
+    (function () {
+
+      // by / Mohammed Ahmed Ezzat
+
+      // MODEL A — Q1-40
+      const mA = [
+        { qNum: 1, q: "Who is considered the founder of Graph Theory?", opts: ["Newton", "Euler", "Einstein", "Pascal"], ans: "Euler" },
+        { qNum: 2, q: "A graph is represented by:", opts: ["T(N,R)", "G(V,E)", "P(A,B)", "M(X,Y)"], ans: "G(V,E)" },
+        { qNum: 3, q: "The set V in G(V,E) represents:", opts: ["Vertices", "Values", "Variables", "Vectors"], ans: "Vertices" },
+        { qNum: 4, q: "The set E in G(V,E) represents:", opts: ["Events", "Edges", "Elements", "Equations"], ans: "Edges" },
+        { qNum: 5, q: "A node in graph theory is also called:", opts: ["Matrix", "Vertex", "Weight", "Path"], ans: "Vertex" },
+        { qNum: 6, q: "The connections between vertices are called:", opts: ["Degrees", "Edges", "Trees", "Routes"], ans: "Edges" },
+        { qNum: 7, q: "An edge written as (u,v) is:", opts: ["Directed edge", "Loop", "Circuit", "Cycle"], ans: "Directed edge" },
+        { qNum: 8, q: "An edge written as {u,v} is:", opts: ["Loop", "Directed edge", "Undirected edge", "Weight"], ans: "Undirected edge" },
+        { qNum: 9, q: "A vertex having degree 1 is called:", opts: ["Isolated vertex", "Pendant vertex", "Root vertex", "Source vertex"], ans: "Pendant vertex" },
+        { qNum: 10, q: "A vertex having degree 0 is called:", opts: ["Complete vertex", "Pendant vertex", "Isolated vertex", "Loop vertex"], ans: "Isolated vertex" },
+        { qNum: 11, q: "The degree of a vertex means:", opts: ["Number of incident edges", "Number of vertices", "Number of loops only", "Number of paths"], ans: "Number of incident edges" },
+        { qNum: 12, q: "A loop is an edge that connects a vertex to itself.", opts: ["True", "False", "Only in digraphs", "Only in multigraphs"], ans: "True" },
+        { qNum: 13, q: "A loop contributes __ to the degree of a vertex.", opts: ["0", "1", "2", "3"], ans: "2" },
+        { qNum: 14, q: "Two or more edges joining the same pair of vertices are called:", opts: ["Paths", "Multiple edges", "Walks", "Trees"], ans: "Multiple edges" },
+        { qNum: 15, q: "A graph with no loops and no multiple edges is:", opts: ["Pseudograph", "Multigraph", "Simple graph", "Directed graph"], ans: "Simple graph" },
+        { qNum: 16, q: "A graph that allows multiple edges but not loops is:", opts: ["Multigraph", "Complete graph", "Null graph", "Tree"], ans: "Multigraph" },
+        { qNum: 17, q: "A graph that allows loops and multiple edges is:", opts: ["Bipartite graph", "Pseudograph", "Complete graph", "Regular graph"], ans: "Pseudograph" },
+        { qNum: 18, q: "A graph where all edges have direction is called:", opts: ["Complete graph", "Digraph", "Tree", "Cycle graph"], ans: "Digraph" },
+        { qNum: 19, q: "The Handshaking Theorem states:", opts: ["Σdeg(v)=E", "Σdeg(v)=V", "Σdeg(v)=2E", "Σdeg(v)=0"], ans: "Σdeg(v)=2E" },
+        { qNum: 20, q: "A complete graph is denoted by:", opts: ["Wn", "Cn", "Kn", "Pn"], ans: "Kn" },
+        { qNum: 21, q: "K5 contains:", opts: ["3 vertices", "4 vertices", "5 vertices", "6 vertices"], ans: "5 vertices" },
+        { qNum: 22, q: "In K6, degree of each vertex equals:", opts: ["4", "5", "6", "10"], ans: "5" },
+        { qNum: 23, q: "Order of a graph means:", opts: ["Number of vertices", "Number of edges", "Number of cycles", "Number of loops"], ans: "Number of vertices" },
+        { qNum: 24, q: "Size of a graph means:", opts: ["Number of paths", "Number of edges", "Number of vertices", "Number of weights"], ans: "Number of edges" },
+        { qNum: 25, q: "Incoming edges of a vertex form its:", opts: ["Outdegree", "Weight", "Indegree", "Size"], ans: "Indegree" },
+        { qNum: 26, q: "Outgoing edges of a vertex form its:", opts: ["Degree", "Order", "Outdegree", "Weight"], ans: "Outdegree" },
+        { qNum: 27, q: "A complete graph contains an edge between every pair of distinct vertices.", opts: ["True", "False", "Only for K3", "Only for K4"], ans: "True" },
+        { qNum: 28, q: "A graph with one vertex and no edges is:", opts: ["Null graph", "Trivial graph", "Complete graph", "Wheel graph"], ans: "Trivial graph" },
+        { qNum: 29, q: "A graph with vertices but no edges is:", opts: ["Null graph", "Complete graph", "Bipartite graph", "Directed graph"], ans: "Null graph" },
+        { qNum: 30, q: "A graph in which all vertices have the same degree is:", opts: ["Regular graph", "Tree", "Wheel graph", "Null graph"], ans: "Regular graph" },
+        { qNum: 31, q: "A Bipartite Graph divides vertices into:", opts: ["Four sets", "Three sets", "Two disjoint sets", "Five sets"], ans: "Two disjoint sets" },
+        { qNum: 32, q: "A Complete Bipartite Graph is represented by:", opts: ["Wn", "Km,n", "Kn", "Cn"], ans: "Km,n" },
+        { qNum: 33, q: "A graph containing at least one cycle is:", opts: ["Cyclic graph", "Null graph", "Tree", "Trivial graph"], ans: "Cyclic graph" },
+        { qNum: 34, q: "DAG stands for:", opts: ["Directed Adjacent Graph", "Degree Arc Graph", "Directed Acyclic Graph", "Directed Added Graph"], ans: "Directed Acyclic Graph" },
+        { qNum: 35, q: "A DAG contains:", opts: ["Many cycles", "One loop", "No cycles", "Multiple loops"], ans: "No cycles" },
+        { qNum: 36, q: "A graph is connected if:", opts: ["Every vertex can reach every other vertex", "It contains a loop", "It contains a cycle", "It contains weights"], ans: "Every vertex can reach every other vertex" },
+        { qNum: 37, q: "A graph is disconnected when:", opts: ["All vertices connected", "Some vertices cannot be reached", "It has a cycle", "It is directed"], ans: "Some vertices cannot be reached" },
+        { qNum: 38, q: "A subgraph H of G satisfies:", opts: ["More vertices than G", "V' is subset of V and E' is subset of E", "Same edges only", "Same vertices only"], ans: "V' is subset of V and E' is subset of E" },
+        { qNum: 39, q: "The two common graph representations are:", opts: ["Queue and Stack", "Matrix and List", "Heap and Tree", "Array and String"], ans: "Matrix and List" },
+        { qNum: 40, q: "Adjacency Matrix uses:", opts: ["0 and 1 values", "Letters only", "Colors only", "Degrees only"], ans: "0 and 1 values" },
+      ];
+
+      // MODEL B — Q41-80
+      const mB = [
+        { qNum: 41, q: "The size of an adjacency matrix for a graph with n vertices is:", opts: ["n", "2n", "n×n", "n+1"], ans: "n×n" },
+        { qNum: 42, q: "If an edge exists between vertices i and j, the adjacency matrix value becomes:", opts: ["-1", "0", "1", "n"], ans: "1" },
+        { qNum: 43, q: "A trail may repeat vertices but cannot repeat edges.", opts: ["True", "False", "Only in directed graphs", "Only in undirected graphs"], ans: "True" },
+        { qNum: 44, q: "Adjacency List stores:", opts: ["Degrees only", "Neighboring vertices", "Loops only", "Weights only"], ans: "Neighboring vertices" },
+        { qNum: 45, q: "A planar graph can be drawn:", opts: ["Without edge crossings", "Without vertices", "Without edges", "Without paths"], ans: "Without edge crossings" },
+        { qNum: 46, q: "Which graph is planar?", opts: ["K5", "K3,3", "K4", "None"], ans: "K4" },
+        { qNum: 47, q: "Which graph is non-planar?", opts: ["K4", "C4", "W4", "K5"], ans: "K5" },
+        { qNum: 48, q: "A walk allows:", opts: ["Repeated vertices and edges", "No repeated vertices", "No repeated edges", "No vertices"], ans: "Repeated vertices and edges" },
+        { qNum: 49, q: "A walk beginning and ending at different vertices is:", opts: ["Circuit", "Open walk", "Cycle", "Closed walk"], ans: "Open walk" },
+        { qNum: 50, q: "A walk beginning and ending at the same vertex is:", opts: ["Open walk", "Tree", "Closed walk", "Path"], ans: "Closed walk" },
+        { qNum: 51, q: "A trail is:", opts: ["Walk with no repeated edges", "Walk with no repeated vertices", "Closed path only", "Loop"], ans: "Walk with no repeated edges" },
+        { qNum: 52, q: "A closed trail is called:", opts: ["Tree", "Cycle", "Circuit", "Route"], ans: "Circuit" },
+        { qNum: 53, q: "A path is:", opts: ["Walk with no repeated vertices", "Walk with repeated edges", "Loop", "Multigraph"], ans: "Walk with no repeated vertices" },
+        { qNum: 54, q: "A closed path is called:", opts: ["Walk", "Cycle", "Tree", "Loop"], ans: "Cycle" },
+        { qNum: 55, q: "All paths are:", opts: ["Walks", "Loops", "Trees", "Null graphs"], ans: "Walks" },
+        { qNum: 56, q: "All cycles are:", opts: ["Open walks", "Closed walks", "Isolated vertices", "Trees"], ans: "Closed walks" },
+        { qNum: 57, q: "The symbol Wn represents:", opts: ["Wheel graph", "Weighted graph", "Walk graph", "Width graph"], ans: "Wheel graph" },
+        { qNum: 58, q: "A wheel graph contains:", opts: ["Central hub vertex", "No cycle", "No center", "One edge only"], ans: "Central hub vertex" },
+        { qNum: 59, q: "A star graph is represented by:", opts: ["Kn", "Cn", "K1,n-1", "Wn"], ans: "K1,n-1" },
+        { qNum: 60, q: "BFS stands for:", opts: ["Binary First Search", "Breadth First Search", "Branch First Search", "Best First Search"], ans: "Breadth First Search" },
+        { qNum: 61, q: "Dijkstra's algorithm is used to find shortest paths in weighted graphs.", opts: ["True", "False", "Only in unweighted graphs", "Only in directed graphs"], ans: "True" },
+        { qNum: 62, q: "DFS stands for:", opts: ["Data First Search", "Degree First Search", "Depth First Search", "Directed First Search"], ans: "Depth First Search" },
+        { qNum: 63, q: "BFS mainly uses:", opts: ["Queue", "Stack", "Tree", "Matrix"], ans: "Queue" },
+        { qNum: 64, q: "DFS mainly uses:", opts: ["Queue", "Matrix", "Stack", "Degree"], ans: "Stack" },
+        { qNum: 65, q: "Dijkstra algorithm finds:", opts: ["Graph color", "Shortest path", "Degree", "Cycle"], ans: "Shortest path" },
+        { qNum: 66, q: "Dijkstra works correctly with:", opts: ["Negative weights", "Non-negative weights", "No edges", "Loops only"], ans: "Non-negative weights" },
+        { qNum: 67, q: "The source node distance in Dijkstra starts with:", opts: ["infinity", "1", "0", "-1"], ans: "0" },
+        { qNum: 68, q: "Other nodes initially receive distance:", opts: ["infinity", "0", "1", "2"], ans: "infinity" },
+        { qNum: 69, q: "Dijkstra is a:", opts: ["Divide and Conquer algorithm", "Greedy algorithm", "Sorting algorithm", "Backtracking algorithm"], ans: "Greedy algorithm" },
+        { qNum: 70, q: "Dijkstra repeatedly chooses:", opts: ["Largest distance node", "Random node", "Smallest unvisited distance node", "Isolated node"], ans: "Smallest unvisited distance node" },
+        { qNum: 71, q: "GPS navigation commonly uses:", opts: ["Dijkstra algorithm", "Null graph", "Wheel graph", "Cycle graph"], ans: "Dijkstra algorithm" },
+        { qNum: 72, q: "OSPF routing protocol uses:", opts: ["DFS", "BFS", "Dijkstra", "Coloring"], ans: "Dijkstra" },
+        { qNum: 73, q: "A spanning tree is a subgraph of a:", opts: ["Connected graph", "Null graph", "Trivial graph", "Cycle only"], ans: "Connected graph" },
+        { qNum: 74, q: "A spanning tree contains:", opts: ["Some vertices only", "All vertices", "One vertex", "No vertices"], ans: "All vertices" },
+        { qNum: 75, q: "A spanning tree contains:", opts: ["Many cycles", "One cycle", "No cycles", "Loops only"], ans: "No cycles" },
+        { qNum: 76, q: "MST stands for:", opts: ["Maximum Search Tree", "Minimum Spanning Tree", "Minimum Simple Tree", "Multi Search Tree"], ans: "Minimum Spanning Tree" },
+        { qNum: 77, q: "An undirected graph has:", opts: ["One-way edges", "Bidirectional edges", "No edges", "Weighted edges only"], ans: "Bidirectional edges" },
+        { qNum: 78, q: "A spanning tree contains all vertices of a connected graph and has no cycles.", opts: ["True", "False", "Only for trees", "Only for K graphs"], ans: "True" },
+        { qNum: 79, q: "A directed graph has:", opts: ["Bidirectional edges only", "Colored edges", "Edges with direction", "No vertices"], ans: "Edges with direction" },
+        { qNum: 80, q: "A spanning tree with minimum total cost is called:", opts: ["Complete Graph", "Cycle Graph", "Minimum Spanning Tree", "Null Graph"], ans: "Minimum Spanning Tree" },
+      ];
+
+      const models = { modelA: mA, modelB: mB };
+
+      function shuf(arr) {
+        const s = [...arr];
+        for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[s[i], s[j]] = [s[j], s[i]]; }
+        return s.map(q => {
+          const o = [...q.opts], m = [...Array(o.length).keys()];
+          for (let i = m.length - 1; i > 0; i--) { const r = Math.floor(Math.random() * (i + 1));[m[i], m[r]] = [m[r], m[i]]; }
+          return { question: q.q, options: m.map(i => o[i]), correctAnswer: q.ans, qNum: q.qNum };
+        });
+      }
+
+      let cm = "modelA", sq = [], ua = [], qc_ = [], qr = [], ci = 0, ac = false, an = false, wl = [];
+      const elG = id => document.getElementById(id);
+      const ts = elG("total-questions"), cs = elG("current-question"), qn = elG("q-number"),
+        pi = elG("pdf-id-header"), qt = elG("question-text"),
+        oc = elG("options-container"), cb = elG("check-answer-btn"), fd = elG("feedback-container"),
+        pb = elG("prev-btn"), nb = elG("next-btn"), sb = elG("submit-btn"),
+        rb = elG("restart-btn"), rwb = elG("retry-wrong-btn"),
+        qz = elG("quiz-container"), rd = elG("results"),
+        sv = elG("score-value"), tss = elG("total-score"),
+        pd = elG("progress-indicator"),
+        act = elG("auto-check-toggle"), acs = elG("auto-check-status"),
+        ant = elG("auto-next-toggle"), ans_el = elG("auto-next-status"),
+        cp = elG("copy-question-btn"), md = elG("model-dropdown");
+
+      function eh(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+      function upd() {
+        Array.from(pd.children).forEach((d, i) => {
+          d.className = "progress-dot";
+          if (i === ci) d.classList.add("current");
+          if (ua[i] != null && ua[i] !== "") d.classList.add("answered");
+          if (qc_[i]) { d.classList.add("checked"); d.classList.add(qr[i] ? "correct-answer" : "wrong-answer"); }
+        });
+      }
+
+      function buildProgress() {
+        pd.innerHTML = sq.map((_, i) => `<div class="progress-dot" data-index="${i}"></div>`).join("");
+        pd.querySelectorAll(".progress-dot").forEach(d => d.addEventListener("click", () => { ci = +d.dataset.index; render(); }));
+        upd();
+      }
+
+      function render() {
+        const q = sq[ci];
+        qn.textContent = ci + 1; cs.textContent = ci + 1; pi.textContent = q.qNum;
+        qt.innerHTML = `<div style="white-space:pre-wrap;word-break:break-word;">${eh(q.question)}</div>`;
+        const qcEl = elG("question-container");
+        qcEl.classList.remove("correct", "incorrect");
+        if (qc_[ci]) qcEl.classList.add(qr[ci] ? "correct" : "incorrect");
+        oc.innerHTML = q.options.map((o, i) => {
+          const u = ua[ci], s = u === o, ck = qc_[ci];
+          let cl = "option";
+          if (s) cl += " selected";
+          if (ck) { if (o === q.correctAnswer) cl += " correct"; else if (s) cl += " incorrect"; }
+          return `<div class="${cl}"><div class="option-number">${String.fromCharCode(65 + i)}</div><div class="option-text">${eh(o)}</div></div>`;
+        }).join("");
+        oc.querySelectorAll(".option").forEach((od, i) => { if (!qc_[ci]) od.addEventListener("click", () => selectOpt(q.options[i])); });
+        const ha = ua[ci] != null && ua[ci] !== "";
+        cb.disabled = !ha; cb.textContent = qc_[ci] ? "Checked" : "Check Answer";
+        if (qc_[ci]) {
+          fd.style.display = "block"; const ok = qr[ci];
+          fd.className = `feedback-container ${ok ? "feedback-correct" : "feedback-incorrect"}`;
+          fd.innerHTML = ok ? "Correct!" : `Incorrect — answer: <strong>${eh(q.correctAnswer)}</strong>`;
+        } else { fd.style.display = "none"; }
+        pb.disabled = ci === 0; nb.disabled = ci === sq.length - 1;
+        cp.classList.remove("copied"); cp.textContent = "Copy";
+        upd();
+      }
+
+      function selectOpt(o) { if (qc_[ci]) return; ua[ci] = o; render(); if (ac) checkAns(); }
+      function checkAns() {
+        const u = ua[ci]; if (u == null || u === "") return;
+        qc_[ci] = true; qr[ci] = u === sq[ci].correctAnswer; render();
+        if (an && qr[ci] && ci < sq.length - 1) setTimeout(() => { ci++; render(); }, 600);
+      }
+      function copyQ() {
+        const q = sq[ci]; let t = `Q${ci + 1} (Q#${q.qNum}):\n${q.question}\n\n`;
+        q.options.forEach((o, i) => t += `${String.fromCharCode(65 + i)}. ${o}\n`);
+        if (qc_[ci]) t += `\nAnswer: ${q.correctAnswer}`;
+        navigator.clipboard?.writeText(t).then(copiedOk).catch(() => copyFallback(t));
+      }
+      function copyFallback(t) { const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.left = "-9999px"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); copiedOk(); } catch (e) { } document.body.removeChild(ta); }
+      function copiedOk() { cp.classList.add("copied"); cp.textContent = "Copied"; setTimeout(() => { cp.classList.remove("copied"); cp.textContent = "Copy"; }, 1500); }
+
+      function submitQuiz() {
+        let sc = 0, co = 0, inc = 0, un = 0, lst = [];
+        sq.forEach((q, i) => {
+          const u = ua[i];
+          if (u == null || u === "") { un++; lst.push({ question: q.question, qNum: q.qNum, userAnswer: "Not answered", correctAnswer: q.correctAnswer }); }
+          else if (u === q.correctAnswer) { sc++; co++; }
+          else { inc++; lst.push({ question: q.question, qNum: q.qNum, userAnswer: u, correctAnswer: q.correctAnswer }); }
+        });
+        sv.textContent = sc; tss.textContent = sq.length;
+        elG("stat-correct").textContent = co; elG("stat-incorrect").textContent = inc;
+        elG("stat-unanswered").textContent = un; elG("stat-percentage").textContent = Math.round(sc / sq.length * 100) + "%";
+        const id_ = elG("incorrect-answers");
+        id_.innerHTML = lst.length ? "" : '<p style="text-align:center;font-weight:600;padding:14px;">All correct!</p>';
+        if (lst.length) { wl = lst; rwb.style.display = "block"; lst.forEach(item => { const d = document.createElement("div"); d.className = "incorrect-item"; d.innerHTML = `<div class="question-review">Q#${item.qNum}: ${eh(item.question)}</div><div class="your-answer">Your answer: ${eh(item.userAnswer)}</div><div class="correct-answer-text">Correct: ${eh(item.correctAnswer)}</div>`; id_.appendChild(d); }); }
+        else rwb.style.display = "none";
+        qz.style.display = "none"; rd.style.display = "block";
+      }
+
+      function retryWrong() {
+        if (!wl.length) return;
+        sq = wl.map(item => {
+          const oq = models[cm].find(q => q.qNum === item.qNum);
+          if (oq) { const o = [...oq.opts], m = [...Array(o.length).keys()]; for (let i = m.length - 1; i > 0; i--) { const r = Math.floor(Math.random() * (i + 1));[m[i], m[r]] = [m[r], m[i]]; } return { question: oq.q, options: m.map(i => o[i]), correctAnswer: oq.ans, qNum: oq.qNum }; }
+          return item;
+        });
+        ua = new Array(sq.length).fill(null); qc_ = new Array(sq.length).fill(false); qr = new Array(sq.length).fill(null);
+        ci = 0; ts.textContent = sq.length; cs.textContent = "1"; buildProgress(); render(); qz.style.display = "block"; rd.style.display = "none";
+      }
+
+      function startModel(mid) {
+        cm = mid; wl = []; sq = shuf(models[cm]);
+        ua = new Array(sq.length).fill(null); qc_ = new Array(sq.length).fill(false); qr = new Array(sq.length).fill(null);
+        ci = 0; ts.textContent = sq.length; cs.textContent = ci + 1; buildProgress(); render();
+        qz.style.display = "block"; rd.style.display = "none";
+        document.querySelectorAll(".model-btn").forEach(b => b.classList.toggle("active", b.dataset.model === cm));
+        md.value = cm;
+      }
+
+      pb.addEventListener("click", () => { if (ci > 0) { ci--; render(); } });
+      nb.addEventListener("click", () => { if (ci < sq.length - 1) { ci++; render(); } });
+      sb.addEventListener("click", submitQuiz); rb.addEventListener("click", () => startModel(cm));
+      rwb.addEventListener("click", retryWrong); cb.addEventListener("click", checkAns); cp.addEventListener("click", copyQ);
+      act.addEventListener("change", () => { ac = act.checked; acs.textContent = ac ? "ON" : "OFF"; cb.style.display = ac ? "none" : "block"; });
+      ant.addEventListener("change", () => { an = ant.checked; ans_el.textContent = an ? "ON" : "OFF"; });
+      document.querySelectorAll(".model-btn").forEach(b => b.addEventListener("click", () => startModel(b.dataset.model)));
+      md.addEventListener("change", function () { startModel(this.value); });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight" && ci < sq.length - 1) { ci++; render(); }
+        if (e.key === "ArrowLeft" && ci > 0) { ci--; render(); }
+        const km = { "1": 0, "2": 1, "3": 2, "4": 3 };
+        if (km[e.key] !== undefined && oc.children[km[e.key]] && !qc_[ci]) selectOpt(sq[ci].options[km[e.key]]);
+        if ((e.key === "c" || e.key === "C" || e.key === "ؤ") && !cb.disabled) checkAns();
+        if (e.key === "Enter") submitQuiz();
+      });
+
+      (function (el, cb_) {
+        let sx, sy;
+        el.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+        el.addEventListener("touchend", e => {
+          if (!sx || !sy) return; const ex = e.changedTouches[0].clientX, ey = e.changedTouches[0].clientY;
+          if (Math.abs(ex - sx) > 50 && Math.abs(ey - sy) < 100) cb_(ex < sx ? "left" : "right");
+          sx = sy = null;
+        }, { passive: true });
+      })(elG("question-container"), dir => {
+        if (dir === "left" && ci < sq.length - 1) { ci++; render(); } else if (dir === "right" && ci > 0) { ci--; render(); }
+      });
+
+      startModel("modelA");
+
+    })();
+  </script>
+</body>
+
+</html>
